@@ -5,14 +5,16 @@ import { readFileSync } from 'node:fs';
 const mode = process.argv[2];
 
 const FORBIDDEN = [
-  /\bgit\b[^;&|\n]*\s(merge(?!-)|push|pull|rebase)\b/,
-  /\bgh\b[^;&|\n]*\s(pr\s+merge|api|workflow|release|repo\s+(edit|delete))\b/,
+  /\bgit\b[^;&|\n]*\s(merge(?!-)|push|send-pack|pull|rebase)\b/,
+  /\bgit\b[^;&|\n]*\balias\./,
+  /\bgh\b[^;&|\n]*\s(merge|api|workflow|release|repo\s+(edit|delete))\b/,
   /\bwrangler(@\S+)?\b[^;&|\n]*\s(deploy|publish|rollback|versions|triggers|pages|secret|delete|r2|d1|kv)\b/,
-  /\beas(-cli)?(@\S+)?\s+(build|submit|update|deploy|workflow|env|credentials)\b/,
+  /\beas(-cli)?(@\S+)?\s[^;&|\n]*\b(build|submit|update|deploy|workflow|env|credentials)\b/,
   /\bsupabase(@\S+)?\b[^;&|\n]*\s(push|deploy|link|secrets|projects|reset|repair|up)\b/,
-  /\bnpm\s+run\s+deploy/,
+  /\b(npm|yarn|pnpm|bun)\b[^;&|\n]*\sdeploy/,
   /(^|[\s;&|/])claude\s/,
-  /\.env(?!\.example)/,
+  /(^|[\s"'=/<:])\.env(?!\.example)/,
+  /\.dev\.vars/,
 ];
 
 const WRITES = [
@@ -25,7 +27,9 @@ const WRITES = [
 
 const READ_ONLY_GIT = /^git (diff|log|show|status|merge-base|rev-parse)( [^;&|<>$`\n\\]*)?$/;
 
-export function reject(command, mode) {
+function reject(raw) {
+  // Commit messages are text, not commands. Double quotes that can expand are kept.
+  const command = raw.replace(/(\s(?:-m|--message)[\s=]+)("[^"$`\\]*"|'[^']*')/g, '$1MSG');
   if (mode === 'diff') {
     return !READ_ONLY_GIT.test(command) || /--(output|ext-diff|textconv|no-index)/.test(command) || /\.env(?!\.example)/.test(command);
   }
@@ -33,16 +37,14 @@ export function reject(command, mode) {
   return rules.some((rule) => rule.test(command));
 }
 
-if (process.argv[1] === import.meta.filename) {
-  let command;
-  try {
-    command = JSON.parse(readFileSync(0, 'utf8')).tool_input.command.trim();
-  } catch {
-    process.stderr.write('guard-bash: unreadable hook input, blocked.');
-    process.exit(2);
-  }
-  if (!['build', 'verify', 'diff'].includes(mode) || reject(command, mode)) {
-    process.stderr.write(`guard-bash: command not allowed for this agent (${mode}). Report it to the main session.`);
-    process.exit(2);
-  }
+let command;
+try {
+  command = JSON.parse(readFileSync(0, 'utf8')).tool_input.command.trim();
+} catch {
+  process.stderr.write('guard-bash: unreadable hook input, blocked.');
+  process.exit(2);
+}
+if (!['build', 'verify', 'diff'].includes(mode) || reject(command)) {
+  process.stderr.write(`guard-bash: command not allowed for this agent (${mode}). Report it to the main session.`);
+  process.exit(2);
 }
