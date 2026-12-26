@@ -1,3 +1,4 @@
+import { File, Paths } from 'expo-file-system';
 import { useKeepAwake } from 'expo-keep-awake';
 import { useState } from 'react';
 import { Platform, Share, useColorScheme } from 'react-native';
@@ -13,6 +14,20 @@ function appStart(): number {
   return timing?.startTime ? Date.now() - (performance.now() - timing.startTime) : bundleStart;
 }
 
+const store = () => new File(Paths.document, 'spike-globo.json');
+
+function readStore(): string {
+  try {
+    return store().textSync();
+  } catch {
+    return ''; // first run: the file does not exist yet
+  }
+}
+
+async function persist(text: string) {
+  store().writeSync(text);
+}
+
 async function share(message: string) {
   await Share.share({ message });
 }
@@ -20,14 +35,26 @@ async function share(message: string) {
 export default function GlobeSpikeScreen() {
   useKeepAwake();
   const dark = useColorScheme() === 'dark';
-  const [startedAt] = useState(appStart);
+  const [run, setRun] = useState(() => ({
+    id: 0,
+    startedAt: appStart(),
+    saved: Platform.OS === 'web' ? '' : readStore(),
+  }));
   if (Platform.OS === 'web') return <GlobeSpike dataUrl="/spike" dark={dark} />;
   const { Model, Release } = Platform.constants as { Model?: string; Release?: string };
   return (
     <GlobeSpike
       dataUrl={PREVIEW}
       dark={dark}
-      startedAt={startedAt}
+      key={run.id}
+      startedAt={run.startedAt}
+      warm={run.id > 0}
+      saved={run.saved}
+      persist={persist}
+      restart={async (text) => {
+        await persist(text);
+        setRun({ id: run.id + 1, startedAt: Date.now(), saved: text });
+      }}
       device={`APK · ${Model} · Android ${Release}`}
       share={share}
       dom={{ scrollEnabled: false, overScrollMode: 'never' }}

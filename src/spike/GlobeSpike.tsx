@@ -26,14 +26,22 @@ const KEY = 'spike-globo';
 const RADIUS = 100;
 
 type Saved = { test: number | null; loading: boolean; history: string[] };
+// @expo/dom-webview leaves localStorage off on Android, so there the native side keeps this text.
+let native: { text: string; persist: (text: string) => Promise<void> } | null = null;
 const read = (): Saved => {
+  const empty = { test: null, loading: false, history: [] };
   try {
-    return { test: null, loading: false, history: [], ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
+    return { ...empty, ...JSON.parse((native ? native.text : localStorage.getItem(KEY)) || '{}') };
   } catch {
-    return { test: null, loading: false, history: [] };
+    return empty;
   }
 };
-const save = (patch: Partial<Saved>) => localStorage.setItem(KEY, JSON.stringify({ ...read(), ...patch }));
+const save = (patch: Partial<Saved>) => {
+  const text = JSON.stringify({ ...read(), ...patch });
+  if (!native) return localStorage.setItem(KEY, text);
+  native.text = text;
+  void native.persist(text);
+};
 
 const label = (t: Test) => `${t.mode} ${t.detail} ${t.count}`;
 /** Mixes in sRGB, as CSS does. Three's own lerp works in linear light and comes out much brighter. */
@@ -64,13 +72,19 @@ type Props = {
   dark: boolean;
   /** Epoch ms when the native app started. Absent on web. */
   startedAt?: number;
+  /** The native app was already open: this is a second load. */
+  warm?: boolean;
+  saved?: string;
+  persist?: (text: string) => Promise<void>;
+  restart?: (text: string) => Promise<void>;
   device?: string;
   share?: (text: string) => Promise<void>;
   dom?: DOMProps;
 };
 
-export default function GlobeSpike({ dataUrl, dark, startedAt, device, share }: Props) {
+export default function GlobeSpike({ dataUrl, dark, startedAt, warm, saved: savedText, persist, restart, device, share }: Props) {
   const [initial] = useState(() => {
+    if (persist) native = { text: savedText ?? '', persist };
     const saved = read();
     // A test that never finished loading killed the page: do not start it again on its own.
     if (saved.loading && saved.test !== null) {
@@ -196,8 +210,10 @@ export default function GlobeSpike({ dataUrl, dark, startedAt, device, share }: 
         if (framesWithRegions === 3) {
           m.painted = Date.now();
           save({ loading: false });
-          const reload = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming)?.type === 'reload';
-          const origin = !reload && startedAt ? startedAt : performance.timeOrigin;
+          const reload = startedAt
+            ? warm
+            : (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming)?.type === 'reload';
+          const origin = startedAt ?? performance.timeOrigin;
           const s = (t: number) => ((t - origin) / 1000).toFixed(2);
           const kind = reload ? 'recarga' : 'en frío';
           const text = `carga ${kind} ${s(m.painted)} s (código ${s(m.mount)}, datos ${s(m.data)}, red ${m.kb} KB)`;
@@ -230,7 +246,7 @@ export default function GlobeSpike({ dataUrl, dark, startedAt, device, share }: 
       renderer.render = render;
       controls.autoRotate = false;
     };
-  }, [globeReady, test, startedAt]);
+  }, [globeReady, test, startedAt, warm]);
 
   async function measure() {
     if (!test || !globe.current) return;
@@ -290,7 +306,8 @@ export default function GlobeSpike({ dataUrl, dark, startedAt, device, share }: 
 
   function choose(index: number) {
     save({ test: index, loading: false });
-    location.reload();
+    if (restart && native) void restart(native.text);
+    else location.reload();
   }
 
   const report = [device ?? navigator.userAgent, `${size.width}x${size.height} @${window.devicePixelRatio}`, ...history].join('\n');
