@@ -123,7 +123,7 @@ El modo define la **unidad desbloqueable** del mapa.
 - Lo público se muestra por mes y año, nunca en tiempo real (P3).
 - Desde la app se puede reportar, bloquear y borrar la cuenta. Para Play también hace falta una página web de borrado.
 - Edad mínima de 16 años, según la Ley 21.719. Su vigencia es el 1 de dic de 2026, con un proyecto de ley en trámite para aplazarla a dic de 2027; hay que revisar su estado antes de la E5.
-- La política de privacidad, los términos y el correo de contacto se publican en Cloudflare Pages, junto con la PWA.
+- La política de privacidad, los términos y el correo de contacto se publican en Cloudflare Workers, junto con la PWA.
 
 ## 3. Diseño
 
@@ -153,7 +153,7 @@ El modo define la **unidad desbloqueable** del mapa.
 |---|---|---|
 | App | Expo (React Native + TypeScript, Expo Router), i18n es/en desde E0 | Un solo código para Android y web |
 | iPhone | PWA: la versión web de Expo, instalable desde Safari | Sin cuenta de Apple ni Mac |
-| Hosting web | Cloudflare Pages | PWA, privacidad, términos y borrado de cuenta |
+| Hosting web | Cloudflare Workers | PWA, privacidad, términos y borrado de cuenta |
 | Backend | Supabase: Auth, Postgres + PostGIS, RLS | `zona_en`, `detectar` y `confirmar` como **RPC de Postgres**, porque las llamadas a la API son ilimitadas |
 | Edge Functions | Solo para la URL firmada de R2 y SafeSearch | |
 | Fotos y contornos | Cloudflare R2 | No cobra la salida de datos |
@@ -222,7 +222,7 @@ Las etapas avanzan por hitos, sin fecha. Las semanas son estimaciones a unas 8 h
 - [ ] Secret scanning y push protection en GitHub
 - [ ] Proyecto Supabase **dev** con PostGIS y bucket R2
 - [ ] DESIGN.md con los tokens de la paleta
-- [ ] PWA mínima en Cloudflare Pages, instalada en mi iPhone
+- [ ] PWA mínima en Cloudflare Workers, instalada en mi iPhone
 - [ ] Spike del globo 3D (4.1)
 - [ ] Spike de ubicación en la PWA instalada (hay reportes de fallas en iOS 26)
 - [ ] Spike de lectura de ubicación en las fotos elegidas (PWA en iPhone y Android)
@@ -375,7 +375,7 @@ Listo cuando: la app está gratis en Play Store y se instala en iPhone desde la 
 | Q12 | Pin por foto | Exacto para el dueño, ~1 km para los demás, nunca el mismo día |
 | Q14 | iPhone | PWA, sin App Store |
 | Q15 | Android | APK en la beta y Play Store al lanzar |
-| Q16 | Backend y hosting | Supabase, Cloudflare R2 y Cloudflare Pages |
+| Q16 | Backend y hosting | Supabase, Cloudflare R2 y Cloudflare Workers |
 
 **7 nov 2026:** Q1 (foto opcional), Q2 (el modo define la unidad desbloqueable y se guarda siempre lo más fino), Q3 (sin Argonauta en el MVP), Q4 (importar entra al MVP, con fotos elegidas), Q6 (feed simple), Q10 (nombre: Incógnita) y Q13 (bundle id: `io.github.bato21.incognita`).
 

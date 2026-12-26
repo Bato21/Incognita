@@ -50,13 +50,13 @@ Complementa docs/plan-mvp.md. Si algo choca, manda este archivo.
 | D11 | Repo público sin licencia | Sirve de portafolio y se puede abrir después; al revés es difícil |
 | D12 | Pin de foto exacto para el dueño y a ~1 km para los demás, nunca el mismo día | Precisión sin revelar dónde está alguien |
 | D13 | Aviso de desbloqueo con contador de 24 h y globito flotante | No se pierde un lugar por estar ocupado al llegar |
-| D14 | Supabase, Cloudflare R2 y Cloudflare Pages | Login, PostGIS y permisos por fila en US$0; es Postgres, se puede migrar |
+| D14 | Supabase, Cloudflare R2 y Cloudflare Workers | Login, PostGIS y permisos por fila en US$0; es Postgres, se puede migrar |
 
-D8 a D14 se decidieron el 25 dic 2026; falta escribir sus ADR con mis palabras (E0). Nombre: **Incógnita** · bundle id `io.github.bato21.incognita` (decidido el 7 nov 2026; ver plan-mvp.md). El repo también se llama Incognita.
+D8 a D14 se decidieron el 25 dic 2026 (ese mismo día D14 cambió de Cloudflare Pages a Workers, porque `wrangler deploy` publica ahí y los archivos estáticos también son gratis); falta escribir sus ADR con mis palabras (E0). Nombre: **Incógnita** · bundle id `io.github.bato21.incognita` (decidido el 7 nov 2026; ver plan-mvp.md). El repo también se llama Incognita.
 
 ## iPhone como PWA
 
-- **Día a día:** emulador Android en mi PC, y mi iPhone abriendo una vista previa en Cloudflare Pages. Tiene que ser HTTPS, porque la ubicación no funciona sin eso.
+- **Día a día:** emulador Android en mi PC, y mi iPhone abriendo una vista previa en Cloudflare Workers. Tiene que ser HTTPS, porque la ubicación no funciona sin eso.
 - **Instalación:** Safari → Compartir → Agregar a inicio. La web muestra una guía con esos pasos.
 - **Qué cambia frente a Android:** no se detecta la ubicación simulada, y las push solo llegan con la app instalada en la pantalla de inicio.
 - **Qué hay que probar en la E0:** la ubicación con la PWA instalada y si se puede leer la ubicación de las fotos elegidas.
