@@ -7,7 +7,15 @@
     "icon": "./assets/images/icon.png",
     "scheme": "incognita",
     "userInterfaceStyle": "automatic",
-    "ios": { "bundleIdentifier": "io.github.bato21.incognita" },
+    "ios": {
+      "bundleIdentifier": "io.github.bato21.incognita",
+      "infoPlist": {
+        "CFBundleLocalizations": [
+          "es",
+          "en"
+        ]
+      }
+    },
     "android": {
       "package": "io.github.bato21.incognita",
       "adaptiveIcon": {
@@ -15,12 +23,50 @@
         "foregroundImage": "./assets/images/adaptive-icon.png"
       }
     },
-    "web": { "output": "single", "favicon": "./assets/images/icon.png" },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/images/icon.png"
+    },
     "plugins": [
       "expo-router",
-      ["expo-splash-screen", { "backgroundColor": "#161513", "image": "./assets/images/adaptive-icon.png", "imageWidth": 160 }],
-      ["expo-localization", { "supportedLocales": { "ios": ["es", "en"], "android": ["es", "en"] } }]
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#161513",
+          "image": "./assets/images/adaptive-icon.png",
+          "imageWidth": 160
+        }
+      ],
+      [
+        "expo-localization",
+        {
+          "supportedLocales": {
+            "ios": [
+              "es",
+              "en"
+            ],
+            "android": [
+              "es",
+              "en"
+            ]
+          }
+        }
+      ]
     ],
-    "experiments": { "typedRoutes": true, "reactCompiler": true }
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "8a382919-4373-4386-acfc-e14132c6f3ae"
+      }
+    },
+    "owner": "bato21"
   }
 }
