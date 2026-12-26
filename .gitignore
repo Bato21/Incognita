@@ -52,3 +52,19 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# Wrangler y Supabase: estado local
+.wrangler/
+.dev.vars*
+supabase/.temp/
+supabase/.branches/
+
+# Claude Code: worktrees de subagentes
+.claude/worktrees/
+
+# Credenciales de Android, Google, EAS y Supabase
+*.keystore
+google-services.json
+GoogleService-Info.plist
+credentials.json
+supabase/signing_keys.json
