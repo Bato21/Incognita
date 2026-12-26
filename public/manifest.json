@@ -1,7 +1,7 @@
 {
-  "name": "Incógnita",
-  "short_name": "Incógnita",
-  "start_url": "/",
+  "name": "Spike GPS",
+  "short_name": "Spike GPS",
+  "start_url": "/spike",
   "scope": "/",
   "display": "standalone",
   "background_color": "#161513",
