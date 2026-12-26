@@ -9,5 +9,19 @@
   },
   "enabledPlugins": {
     "expo@claude-plugins-official": true
+  },
+  "outputStyle": "Mentor",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PROJECT_DIR}/docs/brain/estado.md\""
+          }
+        ]
+      }
+    ]
   }
 }

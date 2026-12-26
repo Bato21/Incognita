@@ -3,7 +3,9 @@
 App gratuita para Android y iPhone (PWA) que desbloquea en un globo los lugares del mundo donde has estado. En preparación (etapa E0).
 
 - Producto y etapas: [docs/plan-mvp.md](docs/plan-mvp.md)
-- Principios y decisiones: [docs/plan-decisiones.md](docs/plan-decisiones.md)
+- Principios: [docs/brain/00-norte.md](docs/brain/00-norte.md)
+- Decisiones: [docs/plan-decisiones.md](docs/plan-decisiones.md)
+- Diseño: [DESIGN.md](DESIGN.md)
 
 ## Desarrollo
 

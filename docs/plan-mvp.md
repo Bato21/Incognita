@@ -2,13 +2,13 @@
 
 Versión 3.0 · 25 dic 2026 · Baptiste Vial
 
-Este archivo es el **qué** (producto, técnica, etapas). El **cómo trabajo** (polo norte, principios P1–P10, decisiones D1–D14, iPhone como PWA, /debatir, técnicas de IA por etapa) está en [plan-decisiones.md](plan-decisiones.md). Si algo choca, manda plan-decisiones.md.
+Este archivo es el **qué** (producto, técnica, etapas). El polo norte, los principios P1–P10 y los no-objetivos están en [brain/00-norte.md](brain/00-norte.md). El **cómo trabajo** (decisiones D1–D14, iPhone como PWA, /debatir, técnicas de IA por etapa) está en [plan-decisiones.md](plan-decisiones.md). Si algo choca, manda plan-decisiones.md.
 
 No quedan preguntas de producto abiertas. Lo cerrado está en [Decisiones cerradas](#decisiones-cerradas); lo que falta comprobar son los spikes de la E0.
 
 **Identidad:** nombre **Incógnita** (de *terra incognita*, el mapa por descubrir), igual en es/en. Título en tiendas: "Incógnita: tu mapa de viajes" / "Incógnita: Travel Map", para no confundirse con el modo incógnito. Bundle id y package de Android: `io.github.bato21.incognita`. Esquema de deep links: `incognita://`. El repo también se llama `Incognita` (antes Around-the-World).
 
-**Estado del repo:** solo documentación. La E0 no ha empezado: aún no existen la app Expo ni el cerebro (`docs/brain/`).
+**Estado del repo:** en [brain/estado.md](brain/estado.md).
 
 ---
 
@@ -216,13 +216,13 @@ Las etapas avanzan por hitos, sin fecha. Las semanas son estimaciones a unas 8 h
 ### E0 · Preparación (~1 sem)
 - [x] Cerrar las preguntas abiertas de este archivo
 - [ ] Escribir los ADR de lo decidido el 25 dic, con mis palabras
-- [ ] Aviso de derechos reservados en el README (repo sin licencia)
-- [ ] Proyecto Expo con TypeScript, Expo Router e i18n es/en; `name: Incógnita`, `slug: incognita`, `ios.bundleIdentifier` y `android.package` = `io.github.bato21.incognita`, `scheme: incognita`
-- [ ] Cerebro `docs/brain/`, CLAUDE.md/AGENTS.md, hook de sesión, estilo mentor, /debatir y guardian-norte
-- [ ] Secret scanning y push protection en GitHub
-- [ ] Proyecto Supabase **dev** con PostGIS y bucket R2
-- [ ] DESIGN.md con los tokens de la paleta
-- [ ] PWA mínima en Cloudflare Workers, instalada en mi iPhone
+- [x] Aviso de derechos reservados en el README (repo sin licencia)
+- [x] Proyecto Expo con TypeScript, Expo Router e i18n es/en; `name: Incógnita`, `slug: incognita`, `ios.bundleIdentifier` y `android.package` = `io.github.bato21.incognita`, `scheme: incognita`
+- [x] Cerebro `docs/brain/`, CLAUDE.md/AGENTS.md, hook de sesión, estilo mentor, /debatir y guardian-norte
+- [x] Secret scanning y push protection en GitHub
+- [x] Proyecto Supabase **dev** con PostGIS (el bucket R2 pasa a la E3)
+- [x] DESIGN.md con los tokens de la paleta
+- [x] PWA mínima en Cloudflare Workers, instalada en mi iPhone
 - [ ] Spike del globo 3D (4.1)
 - [ ] Spike de ubicación en la PWA instalada (hay reportes de fallas en iOS 26)
 - [ ] Spike de lectura de ubicación en las fotos elegidas (PWA en iPhone y Android)
@@ -235,7 +235,7 @@ Listo cuando: la app vacía corre en el emulador Android y en mi iPhone como PWA
 - [ ] Generar los contornos estáticos por nivel y subirlos a R2
 - [ ] TDD: escribir los 20 puntos de prueba (incluidos bordes entre regiones y entre países) **antes** que `zona_en`
 - [ ] Medir el tamaño real de las geometrías
-- [ ] MCP de Supabase solo contra dev, en solo lectura
+- [x] MCP de Supabase solo contra dev, en solo lectura
 
 Listo cuando: cualquier punto del mundo devuelve su país y región en menos de 0,5 s y las geometrías pesan menos de 200 MB.
 
@@ -252,7 +252,7 @@ Listo cuando: desbloqueo 3 regiones reales sin falsos positivos (con ubicación 
 ### E3 · Fotos (~3 sem)
 - [ ] Selector del sistema y cámara; mes y año sugeridos
 - [ ] Comprimir y quitar EXIF, verificado con exiftool (primera skill)
-- [ ] URL firmada de R2, miniaturas y SafeSearch
+- [ ] Bucket R2, URL firmada, miniaturas y SafeSearch
 - [ ] Página de lugar con fotos por mes y año; perfil-portafolio
 - [ ] Importar viajes pasados desde las fotos elegidas, como recuerdo
 
