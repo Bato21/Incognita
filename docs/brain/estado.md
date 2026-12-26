@@ -15,6 +15,9 @@ Lo lee cada sesión al empezar (hook `SessionStart`). Lo actualiza `/cerrar-sesi
 3. Spike del globo: `docs/prompts/e0-spike-globo.md`
 4. El porqué de los ADR D8 a D14, en palabras de la persona: `docs/brain/adr/`
 
+**Por decidir antes de la E1**
+- Cuándo se crea el bucket R2: el plan lo dejó para la E3, pero la E1 sube ahí los contornos y el globo de la E2 los usa.
+
 **Ojo**
 - El PC tiene 7,4 GB de RAM: no correr a la vez el emulador, Metro y otras cosas pesadas.
 - El emulador no sirve para medir los fps del globo: hace falta un Android físico.
