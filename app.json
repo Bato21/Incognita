@@ -21,7 +21,10 @@
       "adaptiveIcon": {
         "backgroundColor": "#161513",
         "foregroundImage": "./assets/images/adaptive-icon.png"
-      }
+      },
+      "blockedPermissions": [
+        "android.permission.ACCESS_MEDIA_LOCATION"
+      ]
     },
     "web": {
       "output": "single",
@@ -50,6 +53,13 @@
               "en"
             ]
           }
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": false,
+          "microphonePermission": false
         }
       ]
     ],
