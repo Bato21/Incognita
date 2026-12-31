@@ -224,7 +224,7 @@ Las etapas avanzan por hitos, sin fecha. Las semanas son estimaciones a unas 8 h
 - [x] DESIGN.md con los tokens de la paleta
 - [x] PWA mínima en Cloudflare Workers, instalada en mi iPhone
 - [ ] Spike del globo 3D (4.1)
-- [ ] Spike de ubicación en la PWA instalada (hay reportes de fallas en iOS 26)
+- [x] Spike de ubicación en la PWA instalada: pasa con condiciones ([resultado](spikes/ubicacion-pwa.md))
 - [ ] Spike de lectura de ubicación en las fotos elegidas (PWA en iPhone y Android)
 
 Listo cuando: la app vacía corre en el emulador Android y en mi iPhone como PWA, y los tres spikes tienen su conclusión escrita.

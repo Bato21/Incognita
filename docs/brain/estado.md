@@ -8,12 +8,12 @@ Lo lee cada sesión al empezar (hook `SessionStart`). Lo actualiza `/cerrar-sesi
 - App mínima en el emulador Android y como PWA en el iPhone: https://incognita.incognita.workers.dev
 - Supabase `incognita-dev` (Ohio) con PostGIS; MCP en solo lectura
 - Subagentes, estilo Mentor, `/debatir`, `/cerrar-sesion`, cerebro y `DESIGN.md`
+- Spike de ubicación en la PWA: pasa con condiciones y D5 se mantiene. La app debe reintentar si la precisión es mala y aceptar que iOS vuelva a pedir permiso (`docs/spikes/ubicacion-pwa.md`)
 
 **Falta para cerrar la E0.** El código de los spikes está listo; falta lo que solo puede hacer la persona. Pasos exactos en cada archivo.
-1. `docs/spikes/ubicacion-pwa.md`: pruebas hechas, 36 de 36 lecturas. Falta una respuesta: en la apertura de las 7:56, ¿Mapas marcó donde la persona estaba o donde estaba antes de salir? Con eso se decide D5.
-2. `docs/spikes/ubicacion-fotos.md`: prueba en el iPhone. Android pasa con condiciones, solo en emulador.
-3. `docs/spikes/globo.md`: medir en el iPhone y en un Android físico. Decide D9.
-4. `docs/brain/adr/`: el porqué de D8 a D14, en palabras de la persona (`/debatir D8`).
+1. `docs/spikes/ubicacion-fotos.md`: prueba en el iPhone. Android pasa con condiciones, solo en emulador.
+2. `docs/spikes/globo.md`: medir en el iPhone y en un Android físico. Decide D9.
+3. `docs/brain/adr/`: el porqué de D8 a D14, en palabras de la persona (`/debatir D8`).
 
 Cuando llegue un resultado: completar ese archivo, cambiar su estado a cerrado, ajustar los planes y abrir un PR.
 
