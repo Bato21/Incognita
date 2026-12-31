@@ -8,7 +8,8 @@ hooks:
     - matcher: "Bash"
       hooks:
         - type: command
-          command: node "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-bash.mjs" diff
+          command: node
+          args: ["${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-bash.mjs", "diff"]
 ---
 
 Solo lees. En Bash solo tienes `git diff`, `git log`, `git show`, `git status`, `git merge-base` y `git rev-parse`, de a un comando.
