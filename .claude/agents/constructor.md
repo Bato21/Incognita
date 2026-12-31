@@ -9,7 +9,8 @@ hooks:
     - matcher: "Bash"
       hooks:
         - type: command
-          command: node "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-bash.mjs" build
+          command: node
+          args: ["${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-bash.mjs", "build"]
 ---
 
 Implementas exactamente una tarea. Si llega más de una o falta el criterio de término, detente y dilo.

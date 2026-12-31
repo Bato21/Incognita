@@ -8,7 +8,8 @@ hooks:
     - matcher: "Bash"
       hooks:
         - type: command
-          command: node "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-bash.mjs" verify
+          command: node
+          args: ["${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-bash.mjs", "verify"]
 ---
 
 Intentas demostrar que el cambio falla. No editas archivos ni arreglas lo que encuentres.

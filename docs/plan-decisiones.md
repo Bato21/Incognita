@@ -2,36 +2,9 @@
 
 Complementa docs/plan-mvp.md. Si algo choca, manda este archivo.
 
-## Polo norte (borrador de 00-norte.md)
+## Polo norte
 
-**Para qué:** una app publicada en Google Play e instalable en iPhone como PWA, construida por mí solo con agentes de IA, que mis amigos usan y que entiendo al 100%. Es una pieza de portafolio.
-
-**Para quién, primero:** Para futuros usuarios, jovenes de 18 a 40 años, personas viajeras que quieran dejar plasmado sus viajes y ver a lo largo del tiempo que partes  del mundo han descubierto.
-
-**Desempate:** entender todo no se negocia. Si algo no alcanza, cede el plazo, no el entendimiento.
-
-**Éxito**
-- Publicada en Play Store e instalable en iPhone.
-- Al menos 200 personas la usan un mes después de publicar. 
-- Puedo explicar sin mirar cualquier parte: arquitectura, RLS, antitrampa y subida de fotos.
-
-**Plazo:** por hitos, sin fecha. Las semanas del plan son estimaciones a ~8 h por semana; mis horas son variables.
-
-**Principios del producto**
-- P1. Desbloquear exige haber estado ahí: una lectura al abrir la app, sin GPS en segundo plano, y 24 h para registrarlo.
-- P2. Nunca se guarda tu ubicación en vivo: solo usuario, zona y fecha. La de tus fotos se guarda solo con tu consentimiento, y el punto exacto lo ves solo tú.
-- P3. Privado por defecto; lo público se muestra por mes y año, nunca en tiempo real.
-- P4. Los recuerdos se ven distintos y no cuentan en las estadísticas verificadas.
-- P5. Bilingüe es/en desde el día 1.
-- P6. Gratis de operar hasta tener usuarios reales. La app debe ser gratuita, de ninguna manera puede ser obligatorio ver anuncios o una suscripción. 
-
-**Principios del proceso**
-- P7. Nada entra a main si no lo puedo explicar.
-- P8. Toda decisión cara de revertir pasa por /debatir y queda en un ADR.
-- P9. Una etapa a la vez; termina cuando cumple su "listo cuando".
-- P10. Repo público: cero secretos en git.
-
-**No-objetivos del MVP:** grupos (planeados como lo primero después), comentarios, mensajes, pueblos y localidades, perfil web, monetización.
+Para qué, para quién, éxito, principios P1–P10 y no-objetivos: [brain/00-norte.md](brain/00-norte.md).
 
 ## Decisiones nuevas (cada una será un ADR)
 
@@ -52,7 +25,7 @@ Complementa docs/plan-mvp.md. Si algo choca, manda este archivo.
 | D13 | Aviso de desbloqueo con contador de 24 h y globito flotante | No se pierde un lugar por estar ocupado al llegar |
 | D14 | Supabase, Cloudflare R2 y Cloudflare Workers | Login, PostGIS y permisos por fila en US$0; es Postgres, se puede migrar |
 
-D8 a D14 se decidieron el 25 dic 2026 (ese mismo día D14 cambió de Cloudflare Pages a Workers, porque `wrangler deploy` publica ahí y los archivos estáticos también son gratis); falta escribir sus ADR con mis palabras (E0). Nombre: **Incógnita** · bundle id `io.github.bato21.incognita` (decidido el 7 nov 2026; ver plan-mvp.md). El repo también se llama Incognita.
+D8 a D14 se decidieron el 25 dic 2026 (ese mismo día D14 cambió de Cloudflare Pages a Workers, porque `wrangler deploy` publica ahí y los archivos estáticos también son gratis); sus ADR están en [brain/adr/](brain/adr/) y falta completar el porqué con mis palabras (E0). Nombre: **Incógnita** · bundle id `io.github.bato21.incognita` (decidido el 7 nov 2026; ver plan-mvp.md). El repo también se llama Incognita.
 
 ## iPhone como PWA
 

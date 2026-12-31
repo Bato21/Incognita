@@ -9,5 +9,27 @@
   },
   "enabledPlugins": {
     "expo@claude-plugins-official": true
+  },
+  "outputStyle": "Mentor",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "-e",
+              "process.stdout.write(require('fs').readFileSync(process.env.CLAUDE_PROJECT_DIR + '/docs/brain/estado.md', 'utf8'))"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
   }
 }
